@@ -10,6 +10,19 @@ export default defineConfig({
     tailwind({
       applyBaseStyles: false,
     }),
-    sitemap(),
+    sitemap({
+      filter: (page) => !page.includes('/404'),
+      serialize(item) {
+        item.lastmod = '2026-09-27';
+        if (item.url === 'https://sdltogo.com/' || item.url === 'https://sdltogo.com') {
+          item.priority = 1;
+          item.changefreq = 'weekly';
+        } else {
+          item.priority = 0.8;
+          item.changefreq = 'monthly';
+        }
+        return item;
+      },
+    }),
   ],
 });

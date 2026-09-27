@@ -2,21 +2,28 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Nav from '../components/Nav.astro';
 import Hero from '../components/Hero.astro';
+import ProofStrip from '../components/ProofStrip.astro';
 import WhySection from '../components/WhySection.astro';
 import UseCasesSection from '../components/UseCasesSection.astro';
 import MarketSection from '../components/MarketSection.astro';
+import ProcessSection from '../components/ProcessSection.astro';
+import FaqSection from '../components/FaqSection.astro';
 import AcquisitionCTA from '../components/AcquisitionCTA.astro';
 import Footer from '../components/Footer.astro';
+import { FAQS } from '../config/site';
 ---
 
-<BaseLayout>
+<BaseLayout product faqs={FAQS}>
   <Nav />
-  <main>
+  <main id="content">
     <Hero />
+    <ProofStrip />
     <WhySection />
     <UseCasesSection />
     <MarketSection />
+    <ProcessSection />
+    <FaqSection />
     <AcquisitionCTA />
-    <Footer />
   </main>
+  <Footer />
 </BaseLayout>

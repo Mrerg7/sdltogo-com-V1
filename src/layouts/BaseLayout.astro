@@ -1,12 +1,20 @@
 ---
 import '../styles/global.css';
-import { SITE, OG_IMAGE, PUBLISHED_DATE, DOMAIN_PRICE } from '../config/site';
+import { DOMAIN_PRICE, MODIFIED_DATE, OG_IMAGE, PUBLISHED_DATE, SAME_AS, SITE } from '../config/site';
+import StickyBar from '../components/StickyBar.astro';
+
+interface FaqItem {
+  q: string;
+  a: string;
+}
 
 interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
   noindex?: boolean;
+  product?: boolean;
+  faqs?: readonly FaqItem[];
 }
 
 const {
@@ -14,147 +22,136 @@ const {
   description = SITE.description,
   ogImage = OG_IMAGE,
   noindex = false,
+  product = false,
+  faqs,
 } = Astro.props;
 
 const pathname = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const canonicalURL = new URL(pathname, SITE.url);
-const modifiedDate = '2026-09-07';
 
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'WebSite',
-      '@id': `${SITE.url}#website`,
-      url: SITE.url,
-      name: SITE.name,
-      description,
-      inLanguage: 'en-US',
-      publisher: { '@id': `${SITE.url}#organization` },
-    },
-    {
-      '@type': 'WebPage',
-      '@id': `${SITE.url}#webpage`,
-      url: SITE.url,
-      name: title,
-      description,
-      isPartOf: { '@id': `${SITE.url}#website` },
-      mainEntity: { '@id': `${SITE.url}#product` },
-      datePublished: PUBLISHED_DATE,
-      dateModified: modifiedDate,
-      inLanguage: 'en-US',
-    },
-    {
-      '@type': 'Organization',
-      '@id': `${SITE.url}#organization`,
-      name: 'SDL Domains',
-      url: SITE.url,
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'WebSite',
+    '@id': `${SITE.url}#website`,
+    url: SITE.url,
+    name: SITE.name,
+    description: SITE.description,
+    inLanguage: 'en-US',
+    publisher: { '@id': `${SITE.url}#organization` },
+  },
+  {
+    '@type': 'Organization',
+    '@id': `${SITE.url}#organization`,
+    name: 'SDL Domains',
+    url: SITE.url,
+    email: SITE.email,
+    logo: OG_IMAGE,
+    sameAs: SAME_AS,
+    contactPoint: {
+      '@type': 'ContactPoint',
       email: SITE.email,
-      logo: OG_IMAGE,
-      contactPoint: {
-        '@type': 'ContactPoint',
-        email: SITE.email,
-        contactType: 'sales',
-        url: SITE.url,
-      },
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Scottsdale',
-        addressRegion: 'AZ',
-        addressCountry: 'US',
-      },
+      contactType: 'sales',
+      availableLanguage: 'English',
+      areaServed: 'US',
     },
-    {
-      '@type': 'Product',
-      '@id': `${SITE.url}#product`,
-      name: 'sdltogo.com Premium Domain Name',
-      description:
-        'The definitive premium domain for custom delivery, catering, party setup, and event staffing in Scottsdale, Arizona. Available for acquisition.',
-      url: SITE.url,
-      image: OG_IMAGE,
-      category: 'Premium Domain Name',
-      brand: {
-        '@type': 'Brand',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Scottsdale',
+      addressRegion: 'AZ',
+      addressCountry: 'US',
+    },
+  },
+  {
+    '@type': 'WebPage',
+    '@id': `${canonicalURL.href}#webpage`,
+    url: canonicalURL.href,
+    name: title,
+    description,
+    isPartOf: { '@id': `${SITE.url}#website` },
+    datePublished: PUBLISHED_DATE,
+    dateModified: MODIFIED_DATE,
+    inLanguage: 'en-US',
+    primaryImageOfPage: OG_IMAGE,
+  },
+];
+
+if (pathname !== '/') {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    '@id': `${canonicalURL.href}#breadcrumb`,
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
         name: 'sdltogo.com',
+        item: SITE.url,
       },
-      offers: {
-        '@type': 'Offer',
-        '@id': `${SITE.url}#offer`,
-        url: SITE.url,
-        price: DOMAIN_PRICE.price,
-        priceCurrency: DOMAIN_PRICE.currency,
-        validFrom: DOMAIN_PRICE.validFrom,
-        priceValidUntil: DOMAIN_PRICE.priceValidUntil,
-        priceSpecification: {
-          '@type': 'PriceSpecification',
-          price: DOMAIN_PRICE.price,
-          minPrice: DOMAIN_PRICE.minPrice,
-          maxPrice: DOMAIN_PRICE.maxPrice,
-          priceCurrency: DOMAIN_PRICE.currency,
-        },
-        availability: 'https://schema.org/InStock',
-        itemCondition: 'https://schema.org/NewCondition',
-        seller: { '@id': `${SITE.url}#organization` },
-        shippingDetails: {
-          '@type': 'OfferShippingDetails',
-          shippingRate: {
-            '@type': 'MonetaryAmount',
-            value: '0',
-            currency: 'USD',
-          },
-          deliveryTime: {
-            '@type': 'ShippingDeliveryTime',
-            handlingTime: {
-              '@type': 'QuantitativeValue',
-              minValue: 1,
-              maxValue: 3,
-              unitCode: 'DAY',
-            },
-            transitTime: {
-              '@type': 'QuantitativeValue',
-              minValue: 0,
-              maxValue: 0,
-              unitCode: 'DAY',
-            },
-          },
-          shippingDestination: {
-            '@type': 'DefinedRegion',
-            addressCountry: 'US',
-          },
-        },
-        hasMerchantReturnPolicy: {
-          '@type': 'MerchantReturnPolicy',
-          applicableCountry: 'US',
-          returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
-          merchantReturnDays: 0,
-          returnMethod: 'https://schema.org/ReturnByMail',
-          returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
-        },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: title,
+        item: canonicalURL.href,
       },
-      review: [
-        {
-          '@type': 'Review',
-          author: { '@type': 'Organization', name: 'SDL Domains' },
-          datePublished: PUBLISHED_DATE,
-          reviewBody:
-            'A short, brandable .com domain ideally suited for Scottsdale catering, custom delivery, party setup, and premium event staffing brands.',
-          reviewRating: {
-            '@type': 'Rating',
-            ratingValue: 5,
-            bestRating: 5,
-          },
+    ],
+  });
+}
+
+if (product) {
+  graph.push({
+    '@type': 'Product',
+    '@id': `${SITE.url}#product`,
+    name: 'sdltogo.com domain name',
+    sku: 'sdltogo.com',
+    description:
+      'Domain name sdltogo.com for sale. A short .com for a Scottsdale catering, delivery, or event-staffing brand. Domain only — not an operating business.',
+    url: SITE.url,
+    image: OG_IMAGE,
+    category: 'Domain name',
+    brand: { '@type': 'Brand', name: 'sdltogo.com' },
+    offers: {
+      '@type': 'Offer',
+      '@id': `${SITE.url}#offer`,
+      url: SITE.url,
+      price: DOMAIN_PRICE.price,
+      priceCurrency: DOMAIN_PRICE.currency,
+      validFrom: DOMAIN_PRICE.validFrom,
+      priceValidUntil: DOMAIN_PRICE.priceValidUntil,
+      availability: 'https://schema.org/InStock',
+      itemCondition: 'https://schema.org/NewCondition',
+      seller: { '@id': `${SITE.url}#organization` },
+      shippingDetails: {
+        '@type': 'OfferShippingDetails',
+        shippingRate: { '@type': 'MonetaryAmount', value: '0', currency: 'USD' },
+        deliveryTime: {
+          '@type': 'ShippingDeliveryTime',
+          handlingTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 3, unitCode: 'DAY' },
+          transitTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'DAY' },
         },
-      ],
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: 5,
-        bestRating: 5,
-        reviewCount: 1,
-        ratingCount: 1,
+        shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'US' },
+      },
+      hasMerchantReturnPolicy: {
+        '@type': 'MerchantReturnPolicy',
+        applicableCountry: 'US',
+        returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
+        merchantReturnDays: 0,
       },
     },
-  ],
-};
+  });
+}
+
+if (faqs?.length) {
+  graph.push({
+    '@type': 'FAQPage',
+    '@id': `${canonicalURL.href}#faq`,
+    mainEntity: faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  });
+}
+
+const structuredData = { '@context': 'https://schema.org', '@graph': graph };
 ---
 
 <!doctype html>
@@ -163,7 +160,9 @@ const structuredData = {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0f172a" />
+    <meta name="color-scheme" content="light" />
     <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="sdltogo.com" />
     <meta name="format-detection" content="telephone=no" />
     <meta name="generator" content={Astro.generator} />
 
@@ -171,11 +170,19 @@ const structuredData = {
     <meta name="description" content={description} />
     <meta
       name="keywords"
-      content="sdltogo.com, Scottsdale catering domain for sale, event staffing domain Scottsdale, party setup service domain Arizona, premium delivery service domain"
+      content="sdltogo.com for sale, Scottsdale catering domain, event staffing domain, buy sdltogo.com, Scottsdale delivery domain"
     />
     <meta name="author" content="SDL Domains" />
-    <meta name="robots" content={noindex ? 'noindex' : 'index, follow, max-image-preview:large'} />
+    <meta
+      name="robots"
+      content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
+    />
     <link rel="canonical" href={canonicalURL} />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://imagedelivery.net" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.name} />
@@ -184,30 +191,32 @@ const structuredData = {
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:secure_url" content={ogImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="sdltogo.com — Premium Domain for Scottsdale Catering & Event Services"
-    />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1792" />
+    <meta property="og:image:height" content="1008" />
+    <meta property="og:image:alt" content="sdltogo.com domain for sale at $19,995 — Scottsdale catering, delivery and events" />
     <meta property="og:locale" content={SITE.locale} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta
-      name="twitter:image:alt"
-      content="sdltogo.com — Premium Domain for Scottsdale Catering & Event Services"
-    />
+    <meta name="twitter:image:alt" content="sdltogo.com domain for sale at $19,995" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    {SITE.googleSiteVerification && (
-      <meta name="google-site-verification" content={SITE.googleSiteVerification} />
-    )}
+    <link rel="manifest" href="/site.webmanifest" />
+    {
+      SITE.googleSiteVerification && (
+        <meta name="google-site-verification" content={SITE.googleSiteVerification} />
+      )
+    }
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
-  <body>
+  <body class="pb-28 md:pb-0">
+    <a href="#content" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2">
+      Skip to content
+    </a>
     <slot />
+    <StickyBar />
   </body>
 </html>

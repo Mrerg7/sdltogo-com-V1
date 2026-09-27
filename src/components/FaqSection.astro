@@ -1,0 +1,20 @@
+---
+import { FAQS } from '../config/site';
+---
+
+<section class="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-16" id="faq">
+  <h2 class="text-3xl font-semibold tracking-tight sm:text-4xl">Questions buyers ask</h2>
+  <div class="mt-8 divide-y divide-slate-200 border-y border-slate-200">
+    {
+      FAQS.map((item) => (
+        <details class="group py-4">
+          <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-slate-900">
+            {item.q}
+            <span class="text-slate-400 transition group-open:rotate-45" aria-hidden="true">+</span>
+          </summary>
+          <p class="pb-2 pt-2 text-base leading-relaxed text-slate-600">{item.a}</p>
+        </details>
+      ))
+    }
+  </div>
+</section>

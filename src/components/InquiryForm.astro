@@ -1,0 +1,195 @@
+---
+import { SITE, USES, TIMELINES } from '../config/site';
+
+interface Props {
+  id?: string;
+}
+
+const { id = 'inquiry-form' } = Astro.props;
+---
+
+<form id={id} class="inquiry-form space-y-4 text-left" data-email={SITE.email} novalidate>
+  <div class="grid sm:grid-cols-2 gap-4">
+    <div>
+      <label for={`${id}-name`} class="block text-sm font-medium text-slate-200 mb-1.5">Name</label>
+      <input
+        id={`${id}-name`}
+        name="name"
+        type="text"
+        autocomplete="name"
+        required
+        class="w-full min-h-12 rounded-2xl border border-white/15 bg-white px-4 text-base text-slate-900 placeholder:text-slate-400"
+        placeholder="Your name"
+      />
+    </div>
+    <div>
+      <label for={`${id}-email`} class="block text-sm font-medium text-slate-200 mb-1.5">Email</label>
+      <input
+        id={`${id}-email`}
+        name="email"
+        type="email"
+        autocomplete="email"
+        inputmode="email"
+        required
+        class="w-full min-h-12 rounded-2xl border border-white/15 bg-white px-4 text-base text-slate-900 placeholder:text-slate-400"
+        placeholder="you@company.com"
+      />
+    </div>
+  </div>
+
+  <div class="grid sm:grid-cols-2 gap-4">
+    <div>
+      <label for={`${id}-use`} class="block text-sm font-medium text-slate-200 mb-1.5">Intended use</label>
+      <select
+        id={`${id}-use`}
+        name="use"
+        required
+        class="w-full min-h-12 rounded-2xl border border-white/15 bg-white px-4 text-base text-slate-900"
+      >
+        <option value="">Select one</option>
+        {USES.map((use) => <option value={use}>{use}</option>)}
+      </select>
+    </div>
+    <div>
+      <label for={`${id}-when`} class="block text-sm font-medium text-slate-200 mb-1.5">Timeline</label>
+      <select
+        id={`${id}-when`}
+        name="when"
+        class="w-full min-h-12 rounded-2xl border border-white/15 bg-white px-4 text-base text-slate-900"
+      >
+        <option value="">Optional</option>
+        {TIMELINES.map((when) => <option value={when}>{when}</option>)}
+      </select>
+    </div>
+  </div>
+
+  <div class="grid sm:grid-cols-2 gap-4">
+    <div>
+      <label for={`${id}-company`} class="block text-sm font-medium text-slate-200 mb-1.5">Company <span class="font-normal text-white/50">(optional)</span></label>
+      <input
+        id={`${id}-company`}
+        name="company"
+        type="text"
+        autocomplete="organization"
+        class="w-full min-h-12 rounded-2xl border border-white/15 bg-white px-4 text-base text-slate-900"
+      />
+    </div>
+    <div>
+      <label for={`${id}-offer`} class="block text-sm font-medium text-slate-200 mb-1.5">Offer <span class="font-normal text-white/50">(optional)</span></label>
+      <input
+        id={`${id}-offer`}
+        name="offer"
+        type="text"
+        inputmode="decimal"
+        class="w-full min-h-12 rounded-2xl border border-white/15 bg-white px-4 text-base text-slate-900"
+        placeholder="$19,995"
+      />
+    </div>
+  </div>
+
+  <div>
+    <label for={`${id}-notes`} class="block text-sm font-medium text-slate-200 mb-1.5">Notes <span class="font-normal text-white/50">(optional)</span></label>
+    <textarea
+      id={`${id}-notes`}
+      name="notes"
+      rows="3"
+      class="w-full rounded-2xl border border-white/15 bg-white px-4 py-3 text-base text-slate-900"
+    ></textarea>
+  </div>
+
+  <p class="inquiry-error hidden text-sm text-amber-200" role="alert"></p>
+
+  <div class="flex flex-col sm:flex-row gap-3 pt-1">
+    <button
+      type="submit"
+      class="inline-flex min-h-12 flex-1 items-center justify-center rounded-full bg-white px-6 text-base font-semibold text-slate-900 transition active:scale-[0.985] hover:bg-amber-50"
+    >
+      Email this inquiry
+    </button>
+    <button
+      type="button"
+      class="copy-email inline-flex min-h-12 items-center justify-center rounded-full border border-white/30 px-6 text-base font-semibold text-white hover:bg-white/10"
+      data-email={SITE.email}
+    >
+      Copy email
+    </button>
+  </div>
+  <p class="inquiry-status text-sm text-white/60">
+    Opens your email app with the details filled in. Or write {SITE.email} directly.
+  </p>
+</form>
+
+<script>
+  function val(form: HTMLFormElement, name: string) {
+    const field = form.elements.namedItem(name);
+    if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement || field instanceof HTMLSelectElement) {
+      return field.value.trim();
+    }
+    return '';
+  }
+
+  document.querySelectorAll('.inquiry-form').forEach((node) => {
+    const form = node as HTMLFormElement;
+    const error = form.querySelector('.inquiry-error');
+    const status = form.querySelector('.inquiry-status');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const emailTo = form.dataset.email || '';
+      const name = val(form, 'name');
+      const email = val(form, 'email');
+      const use = val(form, 'use');
+      const when = val(form, 'when');
+      const company = val(form, 'company');
+      const offer = val(form, 'offer');
+      const notes = val(form, 'notes');
+
+      if (!name || !email || !use || !email.includes('@')) {
+        if (error) {
+          error.textContent = 'Add your name, a valid email, and how you would use the domain.';
+          error.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (error) error.classList.add('hidden');
+
+      const body = [
+        'Hello,',
+        '',
+        'I am interested in acquiring sdltogo.com.',
+        '',
+        `Name: ${name}`,
+        `Email: ${email}`,
+        `Company: ${company || '—'}`,
+        `Intended use: ${use}`,
+        `Timeline: ${when || '—'}`,
+        `Offer: ${offer || '—'}`,
+        `Notes: ${notes || '—'}`,
+        '',
+        'Thank you.',
+      ].join('\n');
+
+      const href = `mailto:${emailTo}?subject=${encodeURIComponent('sdltogo.com Domain Acquisition Inquiry')}&body=${encodeURIComponent(body)}`;
+      if (status) status.textContent = 'Opening your email app…';
+      window.location.href = href;
+    });
+  });
+
+  document.querySelectorAll('.copy-email').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const email = button.getAttribute('data-email') || '';
+      const label = button.textContent;
+      try {
+        await navigator.clipboard.writeText(email);
+        button.textContent = 'Copied';
+      } catch {
+        window.location.href = `mailto:${email}`;
+        return;
+      }
+      window.setTimeout(() => {
+        button.textContent = label;
+      }, 1800);
+    });
+  });
+</script>

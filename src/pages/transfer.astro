@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import { DOMAIN_PRICE, SITE } from '../config/site';
+
+const title = 'Buy sdltogo.com | Escrow Domain Transfer';
+const description =
+  'How to buy sdltogo.com: $19,995 asking price, Escrow.com closing, and a 1–3 business day registrar transfer. Domain name only.';
+
+const checks = [
+  'The second-level name sdltogo and the .com TLD',
+  'A registrar push or an auth-code (EPP) transfer, your choice of a normal path',
+  'Written confirmation of the agreed price before anyone funds escrow',
+];
+
+const excluded = [
+  'An operating catering, staffing, or delivery business',
+  'Employees, vehicles, recipes, phone numbers, or social accounts',
+  'A trademark, LLC, or “SDL To Go” brand registration — those are separate, if they exist at all',
+  'This sales website’s design. You can replace the DNS the day the name lands',
+];
+---
+
+<BaseLayout title={title} description={description}>
+  <Nav />
+  <main id="content" class="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
+    <p class="text-xs font-semibold uppercase tracking-[0.16em] text-amber-brand">Transfer guide</p>
+    <h1 class="mt-3 font-display text-4xl tracking-tight text-slate-900 sm:text-5xl">
+      How to buy sdltogo.com
+    </h1>
+    <p class="mt-5 text-lg leading-relaxed text-slate-700">
+      The asking price is {DOMAIN_PRICE.display}. You pay once, through escrow, and the domain moves
+      into an account you control. Nothing ships. There is no store to take over.
+    </p>
+
+    <h2 class="mt-12 text-2xl font-semibold tracking-tight">What you receive</h2>
+    <ul class="mt-4 space-y-3 text-base leading-relaxed text-slate-700">
+      {checks.map((item) => <li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-brand"></span><span>{item}</span></li>)}
+    </ul>
+
+    <h2 class="mt-12 text-2xl font-semibold tracking-tight">What is not included</h2>
+    <ul class="mt-4 space-y-3 text-base leading-relaxed text-slate-700">
+      {excluded.map((item) => <li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-300"></span><span>{item}</span></li>)}
+    </ul>
+
+    <h2 class="mt-12 text-2xl font-semibold tracking-tight">The closing sequence</h2>
+    <ol class="mt-4 space-y-6">
+      <li>
+        <h3 class="text-lg font-semibold">1. Inquiry</h3>
+        <p class="mt-2 text-base leading-relaxed text-slate-700">
+          Email {SITE.email} or use the form below. Say who you are and what you would use the name for.
+          We confirm the name is unsold and reply within 24–48 hours.
+        </p>
+      </li>
+      <li>
+        <h3 class="text-lg font-semibold">2. Price in writing</h3>
+        <p class="mt-2 text-base leading-relaxed text-slate-700">
+          The asking price is {DOMAIN_PRICE.display}. If you make a different offer, put the number in the
+          inquiry. A deal starts only when both sides agree to a figure in email. There is no financing and
+          no installment plan.
+        </p>
+      </li>
+      <li>
+        <h3 class="text-lg font-semibold">3. Open escrow</h3>
+        <p class="mt-2 text-base leading-relaxed text-slate-700">
+          The buyer opens a transaction at Escrow.com (or another escrow both sides accept) and names
+          sdltogo.com as the asset. Inspection period is for confirming the auth code or push, not for
+          “testing a business,” because no business is being sold. Buyer pays escrow, not the seller.
+        </p>
+      </li>
+      <li>
+        <h3 class="text-lg font-semibold">4. Move the name</h3>
+        <p class="mt-2 text-base leading-relaxed text-slate-700">
+          Preferred path is an account push if we share a registrar. Otherwise we unlock the domain and
+          send the auth code inside escrow’s messaging. You start the transfer at your registrar. After
+          the name shows in your account, you accept delivery and escrow releases funds. Plan on 1–3
+          business days after funding, longer only if a registry lock or a 60-day transfer hold applies.
+        </p>
+      </li>
+      <li>
+        <h3 class="text-lg font-semibold">5. Point DNS</h3>
+        <p class="mt-2 text-base leading-relaxed text-slate-700">
+          Set your own nameservers. Mail and the website cut over on your schedule. The listing page on
+          this host comes down once the sale closes, so arrange your site before you announce the brand.
+        </p>
+      </li>
+    </ol>
+
+    <h2 class="mt-12 text-2xl font-semibold tracking-tight">After you own it</h2>
+    <p class="mt-4 text-base leading-relaxed text-slate-700">
+      Turn on registrar lock and two-factor authentication. Add the name to Google Search Console under
+      your own account. If you want the .com to match a catering or staffing company, file your own
+      trademark search before you print trucks — buying the domain does not clear the mark.
+    </p>
+    <p class="mt-4 text-base leading-relaxed text-slate-700">
+      The homepage explains
+      <a href="/#why" class="font-semibold text-amber-brand underline decoration-amber-brand/30 underline-offset-4">why the name fits Scottsdale service brands</a>
+      and the
+      <a href="/#market" class="font-semibold text-amber-brand underline decoration-amber-brand/30 underline-offset-4">public visitor and population figures</a>
+      behind the market.
+    </p>
+
+    <section id="acquire" class="mt-14 rounded-3xl bg-slate-900 p-6 sm:p-8">
+      <h2 class="text-2xl font-semibold tracking-tight text-white">Start the inquiry</h2>
+      <p class="mt-2 mb-6 text-base text-white/70">Asking price {DOMAIN_PRICE.display}. Same form as the homepage.</p>
+      <InquiryForm id="transfer-inquiry" />
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

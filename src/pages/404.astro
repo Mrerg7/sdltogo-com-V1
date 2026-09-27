@@ -1,22 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
 ---
 
-<BaseLayout title="Page not found | sdltogo.com" noindex={true}>
-  <main class="min-h-[70vh] flex items-center justify-center px-4">
-    <div class="text-center max-w-lg">
-      <p class="text-sm font-semibold tracking-widest text-amber-brand uppercase mb-3">404</p>
-      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mb-4">
-        Page not found
-      </h1>
-      <p class="text-base text-slate-600 mb-8">
-        The page you requested is not available. Return to the sdltogo.com domain listing.
+<BaseLayout title="Page not found | sdltogo.com" description="That page is not on sdltogo.com. The domain listing is on the homepage." noindex={true}>
+  <Nav />
+  <main id="content" class="flex min-h-[70vh] items-center justify-center px-4">
+    <div class="max-w-lg text-center">
+      <p class="mb-3 text-sm font-semibold uppercase tracking-widest text-amber-brand">404</p>
+      <h1 class="mb-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Page not found</h1>
+      <p class="mb-8 text-base text-slate-600">
+        The domain listing for sdltogo.com is on the homepage. The asking price is $19,995.
       </p>
       <a
         href="/"
-        class="inline-flex items-center justify-center min-h-[48px] px-8 py-3.5 bg-slate-900 hover:bg-black text-white font-semibold rounded-3xl text-base transition-all"
+        class="inline-flex min-h-12 items-center justify-center rounded-full bg-slate-900 px-8 text-base font-semibold text-white hover:bg-black"
       >
-        Back to homepage
+        Back to the listing
       </a>
     </div>
   </main>

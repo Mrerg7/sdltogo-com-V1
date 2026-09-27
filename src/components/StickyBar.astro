@@ -1,0 +1,39 @@
+---
+import { DOMAIN_PRICE } from '../config/site';
+
+const path = Astro.url.pathname;
+const acquireHref = path === '/' || path === '/transfer/' ? '#acquire' : '/#acquire';
+---
+
+<div
+  id="sticky-acquire"
+  class="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 backdrop-blur md:hidden"
+  style="padding-bottom: env(safe-area-inset-bottom)"
+>
+  <div class="flex items-center justify-between gap-3 px-4 py-3">
+    <div>
+      <p class="text-xs font-medium text-slate-500">Asking price</p>
+      <p class="text-lg font-semibold tracking-tight text-slate-900">{DOMAIN_PRICE.display}</p>
+    </div>
+    <a
+      href={acquireHref}
+      class="inline-flex min-h-12 items-center justify-center rounded-full bg-slate-900 px-5 text-base font-semibold text-white"
+    >
+      Request domain
+    </a>
+  </div>
+</div>
+
+<script>
+  const bar = document.getElementById('sticky-acquire');
+  const target = document.getElementById('acquire');
+  if (bar && target) {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        bar.classList.toggle('hidden', entry.isIntersecting);
+      },
+      { threshold: 0.12 },
+    );
+    observer.observe(target);
+  }
+</script>

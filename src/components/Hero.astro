@@ -1,84 +1,55 @@
 ---
-import { ACQUISITION_MAILTO, cfImageUrl, CF_IMAGES } from '../config/site';
+import { cfImageUrl, CF_IMAGES, DOMAIN_PRICE } from '../config/site';
 
 const heroImage = cfImageUrl(CF_IMAGES.heroImageId);
 ---
 
-<header class="relative min-h-[min(720px,92svh)] flex items-center overflow-hidden bg-slate-900">
+<header class="relative flex min-h-[min(760px,92svh)] items-center overflow-hidden bg-slate-900">
   <img
     src={heroImage}
-    alt="Scottsdale luxury catering, delivery, and premium event staffing"
+    alt="Plated catering prepared for a Scottsdale private event"
     class="absolute inset-0 h-full w-full object-cover object-center md:object-[72%_center]"
     fetchpriority="high"
     decoding="async"
     width="1920"
     height="1080"
   />
+  <div class="absolute inset-0 bg-gradient-to-r from-slate-950/92 via-slate-950/60 to-slate-950/15 md:to-transparent" aria-hidden="true"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-slate-950/55 via-transparent to-slate-950/20" aria-hidden="true"></div>
 
-  <!-- Readable text zone on the left; image stays visible on the right -->
-  <div
-    class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/55 to-slate-950/10 md:to-transparent"
-    aria-hidden="true"
-  ></div>
-  <div
-    class="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-slate-950/15"
-    aria-hidden="true"
-  ></div>
-
-  <div class="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 py-24 md:py-16">
-    <div class="max-w-2xl md:max-w-3xl">
-      <div
-        class="inline-flex items-center gap-x-2 bg-white/10 backdrop-blur-md border border-white/20 px-3 sm:px-4 py-1.5 rounded-3xl mb-6 sm:mb-8"
-      >
-        <div class="w-1.5 h-1.5 shrink-0 bg-emerald-400 rounded-full animate-pulse"></div>
-        <span class="text-xs sm:text-sm font-semibold tracking-[1px] sm:tracking-[1.5px] text-white/90">
-          PREMIUM SERVICE DOMAIN &bull; SCOTTSDALE, AZ
-        </span>
-      </div>
-
-      <h1 class="text-white">
-        <span class="block font-bold tracking-tighter domain-name">sdltogo.com</span>
-      </h1>
-
-      <p class="mt-4 max-w-xl text-lg sm:text-2xl text-white/90 tracking-tight leading-snug">
-        The premium domain for custom delivery, catering, and premium event staffing in Scottsdale,
-        Arizona.
+  <div class="relative z-10 mx-auto w-full max-w-5xl px-4 py-24 sm:px-6 md:py-16">
+    <div class="max-w-xl md:max-w-2xl">
+      <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold tracking-wide text-white/90 sm:text-sm">
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+        Available now · Scottsdale, Arizona
       </p>
 
-      <div class="mt-8 sm:mt-9 flex flex-col sm:flex-row gap-3 sm:gap-4">
-        <a
-          href={ACQUISITION_MAILTO}
-          class="inline-flex items-center justify-center min-h-[48px] px-8 sm:px-10 py-3.5 sm:py-4 bg-white text-slate-900 hover:bg-amber-50 font-semibold rounded-3xl text-base transition-all active:scale-[0.985] shadow-xl"
-        >
-          Inquire to Purchase
-        </a>
-        <a
-          href="#market"
-          class="inline-flex items-center justify-center min-h-[48px] px-8 py-3.5 sm:py-4 border border-white/30 hover:bg-white/10 text-white font-semibold rounded-3xl text-base transition-all text-center"
-        >
-          Explore Scottsdale Market
-        </a>
+      <h1 class="domain-name font-bold tracking-tighter text-white">sdltogo.com</h1>
+
+      <p class="mt-4 max-w-xl text-lg leading-snug text-white/95 sm:text-2xl">
+        The .com for Scottsdale catering, delivery, and event staffing.
+      </p>
+
+      <div class="mt-6 inline-flex flex-col rounded-2xl border border-white/15 bg-slate-950/50 px-5 py-4 backdrop-blur-md">
+        <span class="text-xs font-semibold tracking-wide text-amber-200">Asking price</span>
+        <span class="text-3xl font-semibold tracking-tight text-white sm:text-4xl">{DOMAIN_PRICE.display}</span>
+        <span class="mt-1 text-sm text-white/80">Domain name only · escrow · no shipping</span>
       </div>
 
-      <div
-        class="mt-6 sm:mt-8 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-x-6 text-sm text-white/60"
-      >
-        <div>Short &bull; Memorable &bull; Service-Focused</div>
-        <div class="hidden sm:block w-px h-3 bg-white/30"></div>
-        <div>Delivery &bull; Catering &bull; Event Staffing</div>
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+        <a
+          href="#acquire"
+          class="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-8 text-base font-semibold text-slate-900 shadow-xl transition active:scale-[0.985] hover:bg-amber-50"
+        >
+          Request this domain
+        </a>
+        <a
+          href="/transfer/"
+          class="inline-flex min-h-12 items-center justify-center rounded-full border border-white/30 px-8 text-base font-semibold text-white hover:bg-white/10"
+        >
+          How transfer works
+        </a>
       </div>
     </div>
   </div>
 </header>
-
-<div class="border-b border-slate-200 bg-white">
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 sm:py-5">
-    <div
-      class="flex flex-col sm:flex-row sm:flex-wrap justify-center md:justify-between items-center gap-3 sm:gap-x-8 text-sm text-center md:text-left"
-    >
-      <div>Scottsdale: Premier market for luxury private events, catering &amp; premium service</div>
-      <div class="hidden md:block text-slate-300">•</div>
-      <div>High demand for reliable, high-end event staffing and setup</div>
-    </div>
-  </div>
-</div>

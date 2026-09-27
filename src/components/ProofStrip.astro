@@ -1,0 +1,29 @@
+---
+import { TOURISM_SOURCE } from '../config/site';
+
+const stats = [
+  { value: '11M+', label: 'Visitors to Scottsdale in 2024' },
+  { value: '$3.7B', label: 'Visitor economic impact, 2024' },
+  { value: '246k', label: 'City residents, 2024' },
+];
+---
+
+<section class="border-b border-slate-200 bg-white" aria-label="Scottsdale market snapshot">
+  <div class="mx-auto grid max-w-5xl gap-6 px-4 py-8 sm:grid-cols-3 sm:px-6 sm:py-10">
+    {
+      stats.map((stat) => (
+        <div class="text-center sm:text-left">
+          <div class="font-display text-3xl tracking-tight text-slate-900 sm:text-4xl">{stat.value}</div>
+          <p class="mt-1 text-base text-slate-600">{stat.label}</p>
+        </div>
+      ))
+    }
+  </div>
+  <p class="mx-auto max-w-5xl px-4 pb-6 text-sm text-slate-500 sm:px-6">
+    Figures from the
+    <a href={TOURISM_SOURCE.href} class="underline decoration-slate-300 underline-offset-2 hover:text-slate-800" rel="noopener noreferrer">
+      {TOURISM_SOURCE.label}
+    </a>
+    and the city’s 2024 population count. They describe the market, not this domain’s traffic.
+  </p>
+</section>
